@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Restaurant Menu with QR Code – Free HTML Template</title>
+<meta name="description" content="A clean, mobile-first digital restaurant menu with categories, prices, dietary tags and a built-in QR code you can print for your tables. Free HTML template, one file, no install.">
+<meta name="keywords" content="restaurant menu template, digital menu, qr code menu, cafe menu website, free menu html, online menu, contactless menu, html template">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://ziadelhabashy.github.io/restaurant-menu-template/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Restaurant Menu with QR Code – Free HTML Template">
+<meta property="og:description" content="A clean, mobile-first digital restaurant menu with categories, prices, dietary tags and a built-in QR code you can print for your tables.">
+<meta property="og:url" content="https://ziadelhabashy.github.io/restaurant-menu-template/">
+<meta property="og:image" content="https://ziadelhabashy.github.io/restaurant-menu-template/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍽️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F6F1E7;
+    --ink: #1E2420;
+    --soft: #5F665F;
+    --line: #DCD3C2;
+    --accent: #1F5C45;
+    --tag: #C8462C;
+  }
+  * { box-sizing: border-box; min-width: 0; }
+  html { scroll-padding-top: 70px; scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 16px/1.55 "DM Sans", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+  h1, h2, h3 { font-family: "Fraunces", Georgia, serif; font-weight: 700; margin: 0; line-height: 1.05; }
+
+  header {
+    background: var(--accent);
+    color: #F6F1E7;
+    padding: 3rem 1.25rem 2.25rem;
+    text-align: center;
+  }
+  header .kicker { opacity: .8; font-size: .95rem; margin-bottom: .6rem; }
+  header h1 { font-size: clamp(2.4rem, 9vw, 3.6rem); }
+  header p { margin: .8rem auto 0; max-width: 34rem; opacity: .9; }
+  .info { display: flex; flex-wrap: wrap; justify-content: center; gap: .4rem 1.2rem; margin-top: 1.2rem; font-size: .92rem; }
+  .info a { color: inherit; }
+
+  nav {
+    position: sticky; top: 0; z-index: 5;
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
+    display: flex; gap: .4rem; justify-content: safe center;
+    overflow-x: auto;
+    padding: .65rem 1rem;
+    scrollbar-width: none;
+  }
+  nav::-webkit-scrollbar { display: none; }
+  nav a {
+    flex: none;
+    padding: .55rem 1rem;
+    border-radius: 999px;
+    color: var(--ink);
+    text-decoration: none;
+    font-weight: 500;
+    border: 1px solid var(--line);
+    background: #FFFDF8;
+  }
+  nav a.on { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  nav a:focus-visible, button:focus-visible { outline: 3px solid var(--tag); outline-offset: 2px; }
+
+  main { max-width: 760px; margin: 0 auto; padding: 1rem 1.25rem 2rem; }
+  section { padding-top: 1.6rem; }
+  section h2 { font-size: clamp(1.7rem, 6vw, 2.2rem); color: var(--accent); }
+  section > p { color: var(--soft); margin: .3rem 0 0; }
+
+  .item {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: .2rem 1rem;
+    padding: 1rem 0;
+    border-bottom: 1px dashed var(--line);
+  }
+  .item:last-child { border-bottom: 0; }
+  .item h3 { font-size: 1.2rem; font-weight: 500; }
+  .price { font-weight: 700; font-size: 1.05rem; white-space: nowrap; }
+  .desc { grid-column: 1 / -1; color: var(--soft); margin: 0; font-size: .96rem; }
+  .tags { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: .35rem; }
+  .tags span { font-size: .78rem; font-weight: 700; color: var(--tag); border: 1px solid currentColor; border-radius: 999px; padding: .05rem .55rem; }
+  .tags span.new { background: var(--tag); color: #fff; border-color: var(--tag); }
+
+  .qr {
+    margin: 2.5rem auto 0;
+    max-width: 760px;
+    background: var(--ink);
+    color: var(--bg);
+    border-radius: 18px;
+    padding: 1.6rem;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 1.4rem;
+    align-items: center;
+  }
+  .qr .code { background: #fff; border-radius: 12px; padding: 10px; width: 150px; height: 150px; display: grid; place-items: center; }
+  .qr .code svg { width: 100%; height: 100%; display: block; }
+  .qr h2 { font-size: 1.6rem; }
+  .qr p { margin: .4rem 0 1rem; opacity: .8; font-size: .95rem; }
+  .qr button {
+    font: inherit; font-weight: 700;
+    min-height: 44px; padding: .6rem 1.2rem;
+    border-radius: 999px; border: 0;
+    background: var(--bg); color: var(--ink);
+    cursor: pointer; margin: 0 .4rem .4rem 0;
+  }
+  .qr .note { font-size: .82rem; opacity: .7; margin: .3rem 0 0; }
+  @media (max-width: 520px) {
+    .qr { grid-template-columns: 1fr; text-align: center; justify-items: center; }
+  }
+  footer { text-align: center; color: var(--soft); font-size: .85rem; padding: 2rem 1rem 2.5rem; }
+
+  /* Table card: printed QR card for tables */
+  #card { display: none; }
+  @media print {
+    body.card-mode > *:not(#card) { display: none !important; }
+    body.card-mode #card {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; height: 95vh; gap: 1rem; color: #000;
+    }
+    body.card-mode #card .code svg { width: 9cm; height: 9cm; }
+    body.card-mode #card h2 { font-size: 30pt; }
+    body:not(.card-mode) nav, body:not(.card-mode) .qr button { display: none; }
+    body:not(.card-mode) { background: #fff; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="kicker" id="kicker"></div>
+  <h1 id="name"></h1>
+  <p id="tagline"></p>
+  <div class="info" id="info"></div>
+</header>
+
+<nav id="tabs" aria-label="Menu sections"></nav>
+
+<main id="menu"></main>
+
+<div class="qr" id="qrBox">
+  <div class="code" id="qr" aria-label="QR code for this menu"></div>
+  <div>
+    <h2 id="qrTitle"></h2>
+    <p id="qrText"></p>
+    <button type="button" id="printCard">Print table card</button>
+    <button type="button" id="copyLink">Copy menu link</button>
+    <p class="note" id="qrNote"></p>
+  </div>
+</div>
+
+<footer id="foot"></footer>
+
+<div id="card">
+  <h2 id="cardName"></h2>
+  <div class="code" id="cardQr"></div>
+  <p id="cardText"></p>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+<script>
+{
+  // ============ EDIT THIS: everything about your place is here ============
+  const CONFIG = {
+    NAME: 'Your Restaurant',
+    KICKER: 'Kitchen & coffee bar',
+    TAGLINE: 'Fresh food made every morning. Ask us about today\'s specials.',
+    ADDRESS: '12 Example Street, Your City',
+    PHONE: '+00 000 000 0000',
+    HOURS: 'Open daily 9:00 – 23:00',
+    CURRENCY: '$',                  // shown before each price, e.g. '$', 'EGP ', '€'
+
+    // The link the QR code opens. Leave '' to use this page's own address.
+    QR_LINK: '',
+    QR_TITLE: 'Scan for the menu',
+    QR_TEXT: 'Print this code and put it on your tables so guests can open the menu on their phones.',
+
+    // Your menu. Tags: 'Vegan', 'Vegetarian', 'Spicy', 'Gluten free', 'New' (any text works)
+    SECTIONS: [
+      { title: 'Breakfast', note: 'Served until 1 pm', items: [
+        { name: 'Shakshuka', desc: 'Eggs baked in spiced tomato sauce, warm bread.', price: 8.5, tags: ['Vegetarian'] },
+        { name: 'Avocado toast', desc: 'Sourdough, smashed avocado, chili, lime.', price: 9, tags: ['Vegan', 'New'] },
+        { name: 'Pancake stack', desc: 'Three pancakes, berries, maple syrup.', price: 7.5, tags: [] }
+      ]},
+      { title: 'Mains', note: '', items: [
+        { name: 'Grilled chicken bowl', desc: 'Rice, roasted vegetables, garlic sauce.', price: 13, tags: ['Gluten free'] },
+        { name: 'Beef burger', desc: 'Brioche bun, cheddar, pickles, fries.', price: 14, tags: [] },
+        { name: 'Spicy pasta', desc: 'Penne, arrabbiata sauce, basil.', price: 11, tags: ['Vegetarian', 'Spicy'] }
+      ]},
+      { title: 'Desserts', note: '', items: [
+        { name: 'Chocolate cake', desc: 'Dark chocolate, sea salt.', price: 6, tags: [] },
+        { name: 'Fruit salad', desc: 'Seasonal fruit, mint, honey.', price: 5, tags: ['Gluten free'] }
+      ]},
+      { title: 'Drinks', note: '', items: [
+        { name: 'Espresso', desc: '', price: 2.5, tags: [] },
+        { name: 'Cappuccino', desc: 'Oat milk on request.', price: 3.5, tags: [] },
+        { name: 'Fresh orange juice', desc: '', price: 4, tags: ['Vegan'] }
+      ]}
+    ],
+
+    FOOTER: 'Please tell us about any allergies. Prices include tax.'
+  };
+  // ========================================================================
+
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const slug = s => 'm-' + String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  const money = n => typeof n === 'number' ? CONFIG.CURRENCY + (Number.isInteger(n) ? n : n.toFixed(2)) : esc(n);
+
+  document.title = CONFIG.NAME + ' – Menu';
+  $('name').textContent = CONFIG.NAME;
+  $('kicker').textContent = CONFIG.KICKER;
+  $('tagline').textContent = CONFIG.TAGLINE;
+  $('info').innerHTML = [
+    CONFIG.ADDRESS && `<span>${esc(CONFIG.ADDRESS)}</span>`,
+    CONFIG.PHONE && `<a href="tel:${esc(CONFIG.PHONE.replace(/\s/g, ''))}">${esc(CONFIG.PHONE)}</a>`,
+    CONFIG.HOURS && `<span>${esc(CONFIG.HOURS)}</span>`
+  ].filter(Boolean).join('');
+
+  $('tabs').innerHTML = CONFIG.SECTIONS.map(s => `<a href="#${slug(s.title)}">${esc(s.title)}</a>`).join('');
+  $('menu').innerHTML = CONFIG.SECTIONS.map(s => `
+    <section id="${slug(s.title)}">
+      <h2>${esc(s.title)}</h2>
+      ${s.note ? `<p>${esc(s.note)}</p>` : ''}
+      ${s.items.map(i => `
+        <div class="item">
+          <h3>${esc(i.name)}</h3>
+          <span class="price">${money(i.price)}</span>
+          ${i.desc ? `<p class="desc">${esc(i.desc)}</p>` : ''}
+          ${i.tags && i.tags.length ? `<div class="tags">${i.tags.map(t => `<span class="${t.toLowerCase() === 'new' ? 'new' : ''}">${esc(t)}</span>`).join('')}</div>` : ''}
+        </div>`).join('')}
+    </section>`).join('');
+  $('foot').textContent = CONFIG.FOOTER;
+
+  // Highlight the section you are looking at
+  const tabs = [...$('tabs').children];
+  const watcher = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      tabs.forEach(t => {
+        const on = t.getAttribute('href') === '#' + e.target.id;
+        t.classList.toggle('on', on);
+        if (on) t.scrollIntoView({ block: 'nearest', inline: 'center' });
+      });
+    });
+  }, { rootMargin: '-40% 0px -55% 0px' });
+  document.querySelectorAll('main section').forEach(s => watcher.observe(s));
+
+  // QR code
+  const link = CONFIG.QR_LINK || location.href.split('#')[0];
+  const qrSvg = () => {
+    if (typeof qrcode !== 'function') return '<span>QR code needs internet</span>';
+    const q = qrcode(0, 'M'); q.addData(link); q.make();
+    const n = q.getModuleCount();
+    let d = '';
+    for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (q.isDark(r, c)) d += `M${c} ${r}h1v1h-1z`;
+    return `<svg viewBox="-2 -2 ${n + 4} ${n + 4}" shape-rendering="crispEdges" role="img" aria-label="QR code"><rect x="-2" y="-2" width="${n + 4}" height="${n + 4}" fill="#fff"/><path d="${d}" fill="#000"/></svg>`;
+  };
+  $('qr').innerHTML = $('cardQr').innerHTML = qrSvg();
+  $('qrTitle').textContent = CONFIG.QR_TITLE;
+  $('qrText').textContent = CONFIG.QR_TEXT;
+  $('cardName').textContent = CONFIG.NAME;
+  $('cardText').textContent = CONFIG.QR_TITLE;
+  $('qrNote').textContent = link;
+
+  $('printCard').addEventListener('click', () => {
+    document.body.classList.add('card-mode');
+    try { window.print(); } catch (e) { $('qrNote').textContent = 'Printing is blocked here. Open the page on its own and try again, or press Ctrl+P.'; }
+    setTimeout(() => document.body.classList.remove('card-mode'), 500);
+  });
+  $('copyLink').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(link); $('copyLink').textContent = 'Copied'; }
+    catch (e) { $('copyLink').textContent = 'Copy failed'; }
+    setTimeout(() => $('copyLink').textContent = 'Copy menu link', 1600);
+  });
+}
+</script>
+</body>
+</html>
